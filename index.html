@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stundenplan</title>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'">
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 16px; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    h2 { margin: 0 8px 0 0; }
+    select { padding:6px 8px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 160px repeat(5, 1fr);
+      gap: 0;
+      border: 1px solid #d0d0d0;
+      border-right: 0; border-bottom: 0;
+    }
+    .cell, .head {
+      border-right: 1px solid #d0d0d0;
+      border-bottom: 1px solid #d0d0d0;
+      padding: 10px;
+      min-height: 64px;
+      white-space: pre-line;
+      display:flex; align-items:center; justify-content:flex-start;
+    }
+    .head { background:#f6f6f6; font-weight:600; justify-content:center; }
+    .time { background:#fafafa; color:#333; font-weight:600; }
+    .hint { color:#666; font-size: 12px; margin-top:10px; }
+  </style>
+
+  <!-- Bibliotheken (vor renderer.js laden!) -->
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ical.js@1/build/ical.min.js"></script>
+</head>
+<body>
+  <header>
+    <h2>Stundenplan</h2>
+    <label for="lecturer">Dozent:&nbsp;</label>
+    <select id="lecturer">
+      <option>GIO</option>
+      <option>LEM</option>
+      <option>SCB</option>
+      <option>SCC</option>
+      <option>SHO</option>
+      <option>NEM</option>
+      <option>GIN</option>
+    </select>
+  </header>
+
+  <div id="grid" class="grid"></div>
+  <div class="hint">
+    Zeitraum: aktuelle Woche (Mo–So), Zuordnung mit ±15 Minuten Toleranz an Block-Startzeiten.
+  </div>
+
+  <!-- Renderer-Script -->
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
